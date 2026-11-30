@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
      val db by lazy { Firebase.firestore }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        var minStock = 10
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
 
                     LaunchedEffect(Unit) {
                         db.collection("Stock")
+                            .whereGreaterThan("NumberInStock", minStock)
                             .get()
                             .addOnSuccessListener { result ->
                                 for (document in result) {
